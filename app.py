@@ -7,6 +7,9 @@ import logging
 import pymongo
 logging.basicConfig(filename="scrapper.log" , level=logging.INFO)
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
@@ -58,7 +61,8 @@ def index():
                                 img_data.append(mydict)
                                 with open(os.path.join(save_directory, f"{query}_{image_tags.index(image_tag)}.jpg"), "wb") as f:
                                     f.write(image_data)
-                    client = pymongo.MongoClient("mongodb+srv://saurabhsuman20nov:Saurav0610@cluster0.orsnjvb.mongodb.net/?retryWrites=true&w=majority")
+                    mongo_uri = os.getenv('MONGODB_URI', 'mongodb+srv://saurabhsuman20nov:Saurav0610@cluster0.orsnjvb.mongodb.net/?retryWrites=true&w=majority')
+                    client = pymongo.MongoClient(mongo_uri)
                     db = client['image_scrap']
                     review_col = db['image_scrap_data']
                     review_col.insert_many(img_data)          
